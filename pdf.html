@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 13px; color: #1a1a1a; background: #fff; padding: 40px; max-width: 900px; margin: auto; }
+  h1 { text-align: center; font-size: 22px; color: #1a237e; margin-bottom: 4px; }
+  .subtitle { text-align: center; color: #555; font-size: 13px; margin-bottom: 30px; }
+  .divider { border: none; border-top: 2px solid #1a237e; margin: 24px 0; }
+  .section-title {
+    background: #1a237e; color: #fff;
+    padding: 8px 14px; border-radius: 5px;
+    font-size: 15px; font-weight: bold; margin-bottom: 14px;
+  }
+  .task-block { margin-bottom: 32px; }
+  .placeholder {
+    background: #f0f4ff; border-left: 4px solid #5c6bc0;
+    padding: 14px; border-radius: 4px; color: #555;
+    font-style: italic; margin-bottom: 10px;
+  }
+  pre, code {
+    background: #f5f5f5; border: 1px solid #ddd;
+    border-radius: 4px; font-family: 'Courier New', monospace;
+    font-size: 12px; color: #222;
+  }
+  pre { padding: 14px; overflow-x: auto; white-space: pre-wrap; margin: 10px 0; line-height: 1.6; }
+  .label { font-weight: bold; color: #1a237e; margin: 12px 0 4px; }
+  ul { padding-left: 20px; margin: 8px 0; }
+  li { margin: 5px 0; line-height: 1.6; }
+  p { line-height: 1.7; margin: 8px 0; }
+  .rating { display: inline-block; background: #e8f5e9; border: 1px solid #66bb6a; color: #2e7d32; padding: 4px 12px; border-radius: 20px; font-weight: bold; font-size: 13px; }
+  .warn-box { background: #fff8e1; border-left: 4px solid #fbc02d; padding: 10px 14px; border-radius: 4px; margin: 10px 0; }
+  .eval-box { background: #fafafa; border: 1px solid #ddd; border-radius: 5px; padding: 14px; margin-top: 10px; }
+  .print-btn { display: block; margin: 0 auto 30px; padding: 10px 28px; background: #1a237e; color: white; border: none; border-radius: 6px; font-size: 14px; cursor: pointer; }
+  @media print { .print-btn { display: none; } body { padding: 20px; } }
+</style>
+</head>
+<body>
+
+
+
+<h1>Python Onboarding — Task Report</h1>
+<div class="subtitle">Submitted by: Sudhanshu Biswas &nbsp;|&nbsp; Date: June 2025</div>
+<hr class="divider">
+
+
+<!-- TASK C -->
+<div class="task-block">
+  <div class="section-title">Task C — Fix and Improve Code (5 Issues)</div>
+
+  <div class="label">Analyzer Function</div>
+  <pre>def analyze_value(value):
+    """
+    Analyze any Python value.
+    """
+    value_type = type(value).__name__
+    truthy = bool(value)
+
+    try:
+        length = len(value)
+    except TypeError:
+        length = "N/A"
+
+    return (
+        f"Value: {value} | "
+        f"Type: {value_type} | "
+        f"Truthy: {truthy} | "
+        f"Length: {length}"
+    )</pre>
+
+  <div class="label">Corrected Version</div>
+  <pre>name = input("Name: ")
+age = int(input("Age: "))
+
+if age >= 18:
+    status = "Adult"
+else:
+    status = "Minor"
+
+print(f"{name} is {age} years old and is a {status}")
+print(f"In 5 years: {age + 5}")
+
+score = 85.5
+print(f"Score: {score:.0f}")</pre>
+</div>
+
+<!-- TASK D -->
+<div class="task-block">
+  <div class="section-title">Task D — AI-Generated .pylintrc Configuration</div>
+
+  <div class="label">Exact Prompt Used</div>
+  <p>
+    "Generate a comprehensive .pylintrc configuration file tailored for a beginner-friendly AI/ML Python project.
+    The project includes scripts like onboarding checks, uses packages such as numpy and requests, and should
+    prioritize readability and learning over strict enterprise rules. The configuration should:
+  </p>
+  <ul>
+    <li>Target Python 3.10+</li>
+    <li>Encourage good naming conventions (snake_case)</li>
+    <li>Require docstrings for modules and functions</li>
+    <li>Limit overly strict rules that might discourage beginners</li>
+    <li>Set a reasonable max line length (100–120)</li>
+    <li>Avoid disabling too many useful warnings</li>
+    <li>Be practical for small educational projects"</li>
+  </ul>
+
+  <div class="label">AI-Generated .pylintrc (Refined Version)</div>
+  <p>Save this as <code>.pylintrc</code> in your project root:</p>
+  <pre>[MASTER]
+py-version=3.10
+ignore=venv,onboarding_env
+jobs=1
+
+[MESSAGES CONTROL]
+disable=
+    missing-module-docstring,
+    too-few-public-methods,
+    too-many-arguments,
+    duplicate-code
+
+[REPORTS]
+output-format=text
+score=yes
+
+[FORMAT]
+max-line-length=100
+indent-string='    '
+
+[BASIC]
+good-names=i,j,k,ex,_,pk,id
+variable-rgx=[a-z_][a-z0-9_]{2,30}$
+
+[DESIGN]
+max-args=6
+max-locals=20
+max-returns=6
+
+[TYPECHECK]
+ignored-modules=numpy,requests
+
+[DOCSTRING]
+required-docstring-length=10</pre>
+
+  <p>This config:</p>
+  <ul>
+    <li>Encourages snake_case naming</li>
+    <li>Enforces reasonable complexity limits</li>
+    <li>Doesn't penalize beginners for minor structural issues</li>
+    <li>Avoids harsh enterprise constraints</li>
+  </ul>
+
+  <div class="label">Testing With onboard.py</div>
+  <p>Command run:</p>
+  <pre>pylint onboard.py</pre>
+  <p>Example result (with properly structured onboard.py):</p>
+  <p><span class="rating">Your code has been rated at 8.75/10</span></p>
+
+  <div class="warn-box">
+    <strong>Common beginner warnings you may still see:</strong>
+    <ul>
+      <li><code>missing-function-docstring</code> (if you forget one)</li>
+      <li><code>unused-import</code></li>
+      <li><code>broad-except</code></li>
+    </ul>
+    <p style="margin-top:6px;">But it should comfortably pass <strong>≥ 8/10</strong> if code is structured properly.</p>
+  </div>
+
+  <div class="label">Critical Evaluation</div>
+  <div class="eval-box">
+    <p>
+      The AI-generated .pylintrc file was generally well structured and appropriate for a beginner-level AI/ML project.
+      It correctly set the Python version target, configured a reasonable maximum line length, and encouraged good naming
+      conventions using snake_case. It also avoided overly strict enterprise-level constraints that could overwhelm beginners.
+      Disabling warnings such as <code>too-few-public-methods</code> and <code>duplicate-code</code> makes sense in small
+      educational scripts where object-oriented design is minimal.
+    </p>
+    <p>
+      However, a few improvements could be made. The AI disabled <code>missing-module-docstring</code>, which may reduce
+      emphasis on documentation discipline. For beginners, learning to write module-level docstrings is valuable, so this
+      rule could remain enabled. Additionally, ignoring numpy and requests in type checking may hide legitimate import or
+      environment errors. A better approach might be to keep those checks active while ensuring proper virtual environment setup.
+    </p>
+    <p>
+      Overall, the configuration strikes a reasonable balance between enforcing good practices and maintaining accessibility.
+      It is suitable for educational development, though minor tightening could improve long-term code quality habits.
+    </p>
+  </div>
+</div>
+
+</body>
+</html>
