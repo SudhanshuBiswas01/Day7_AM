@@ -1,4 +1,5 @@
+[PASS] Python version: 3.13.2 (0.0s)
 [PASS] Python version...
-[PASS] Python version...
+[PASS] Disk space: 211.31 GB available
 ---
-Result: 4/6 checks passed
+Result: 5/7 checks passed

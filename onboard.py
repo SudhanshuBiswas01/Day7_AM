@@ -6,7 +6,9 @@ Checks if Python development environment is properly configured.
 import sys
 import importlib.metadata
 import requests
-
+import argparse
+import shutil
+import time
 
 
 MIN_PYTHON = (3, 10)
@@ -39,10 +41,20 @@ def check_internet_connection():
         return response.status_code == 200
     except requests.RequestException:
         return False
-
+    
+def check_disk_space():
+    """Check if available disk space is at least 1 GB."""
+    usage = shutil.disk_usage("C:\\")
+    free_gb = usage.free / (1024 ** 3)
+    return free_gb >= 1, round(free_gb, 2)
 
 
 def main():
+    start_total = time.time()
+    parser = argparse.ArgumentParser(description="Developer onboarding checker")
+    parser.add_argument("--verbose", action="store_true", help="Show extra details")
+    parser.add_argument("--fix", action="store_true", help="Auto-install missing packages")
+    args = parser.parse_args()
     results = []
     """Main execution function."""
     print("=== Developer Onboarding Check ===")
@@ -50,9 +62,14 @@ def main():
     passed = 0
     total = 0
 
+    
+    start = time.time()
+
     total += 1
     is_valid, version_str = check_python_version()
 
+    elapsed = round(time.time() - start, 4)
+    
     total += 1
     in_venv = check_virtual_environment()
 
@@ -61,12 +78,20 @@ def main():
         installed, version = check_package_installed(package)
 
     if installed:
-        message = "[PASS] Python version..."
+        message = f"[PASS] Python version: {version_str} ({elapsed}s)"
         print(message)
         results.append(message)
         passed += 1
     else:
-        print(f"[FAIL] {package} not installed")
+       if not installed:
+            message = f"[FAIL] {package} not installed"
+            print(message)
+            results.append(message)
+
+            if args.fix:
+                print(f"Attempting to install {package}...")
+                import subprocess
+                subprocess.call(["pip", "install", package])
 
     if in_venv:
         print("[PASS] Virtual environment: Active")
@@ -94,6 +119,17 @@ def main():
     print("---")
     print(f"Result: {passed}/{total} checks passed")
 
+    total += 1
+    disk_ok, free_gb = check_disk_space()
+
+    if disk_ok:
+        message = f"[PASS] Disk space: {free_gb} GB available"
+        passed += 1
+    else:
+        message = f"[WARN] Low disk space: {free_gb} GB available"
+
+    print(message)
+    results.append(message)
 
     summary = f"Result: {passed}/{total} checks passed"
     print("---")
@@ -106,7 +142,10 @@ def main():
             file.write(line + "\n")
 
     print("Report saved to setup_report.txt")
-
+    
+    total_time = round(time.time() - start_total, 4)
+    print(f"Total execution time: {total_time}s")
+    results.append(f"Total execution time: {total_time}s")
 
 
 if __name__ == "__main__":
